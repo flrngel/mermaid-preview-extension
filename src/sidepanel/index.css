@@ -1,0 +1,7 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Minimal CSS reset/styles if tailwind isn't fully working in this setup */
+* { box-sizing: border-box; }
+body { overflow: hidden; }
