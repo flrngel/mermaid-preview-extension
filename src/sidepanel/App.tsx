@@ -101,7 +101,7 @@ const App = () => {
     <div className="flex flex-col h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 overflow-hidden">
       
       {/* Header */}
-      <header className="flex-none flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-sm z-10">
+      <header className="hidden flex-none flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-sm z-10">
         <h1 className="text-sm font-bold flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-blue-500"></span>
           Mermaid Previewer
