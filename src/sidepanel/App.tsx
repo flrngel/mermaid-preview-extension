@@ -104,7 +104,7 @@ const App = () => {
       <header className="hidden flex-none flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-sm z-10">
         <h1 className="text-sm font-bold flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-          Mermaid Previewer
+          Mermaid Preview
         </h1>
         <div className="flex items-center gap-2">
         </div>

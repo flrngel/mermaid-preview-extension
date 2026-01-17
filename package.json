@@ -1,5 +1,5 @@
 {
-  "name": "mermaid-previewer-sidebar-rebuilt",
+  "name": "mermaid-preview-sidebar-rebuilt",
   "type": "module",
   "version": "0.0.1",
   "description": "Instantly preview Mermaid diagrams in a Chrome sidebar. Ideal for ChatGPT, markdown notes, and flowchart editing.",

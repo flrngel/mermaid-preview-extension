@@ -1,4 +1,4 @@
-# Mermaid Previewer Sidebar (Rebuilt)
+# Mermaid Preview Sidebar (Rebuilt)
 
 A modern, open-source Chrome Extension that allows you to preview Mermaid diagrams instantly in a sidebar. Perfect for developers, technical writers, and anyone who uses Mermaid.js.
 

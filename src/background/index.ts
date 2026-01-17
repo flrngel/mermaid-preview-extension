@@ -39,7 +39,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 
   chrome.contextMenus.create({
     id: "open-sidepanel",
-    title: "Open Mermaid Previewer",
+    title: "Open Mermaid Preview",
     contexts: ["all"]
   });
 });

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Mermaid Previewer",
+  "name": "Mermaid Preview",
   "version": "0.0.1",
   "description": "Instantly preview Mermaid diagrams in a Chrome sidebar. Ideal for ChatGPT, markdown notes, and flowchart editing.",
   "minimum_chrome_version": "116",

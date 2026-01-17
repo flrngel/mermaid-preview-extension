@@ -1,4 +1,4 @@
-#mermaid-previewer-menu {
+#mermaid-preview-menu {
   position: absolute;
   z-index: 2147483647; /* Max z-index */
   background-color: white;
@@ -16,14 +16,14 @@
   pointer-events: none; /* Prevent interaction when hidden */
 }
 
-#mermaid-previewer-menu.visible {
+#mermaid-preview-menu.visible {
   display: flex;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
 
-.mermaid-previewer-button {
+.mermaid-preview-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,17 +39,17 @@
   white-space: nowrap;
 }
 
-.mermaid-previewer-button:hover {
+.mermaid-preview-button:hover {
   background-color: #e5e7eb;
 }
 
-.mermaid-previewer-button svg {
+.mermaid-preview-button svg {
   margin-right: 6px;
   width: 16px;
   height: 16px;
 }
 
-.mermaid-previewer-icon {
+.mermaid-preview-icon {
   width: 24px;
   height: 24px;
   border-radius: 50%;
