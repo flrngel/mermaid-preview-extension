@@ -115,28 +115,24 @@ const App = () => {
         className="transition-all duration-300 ease-in-out border-b border-gray-200 dark:border-gray-800 relative group"
         style={{ height: `${editorHeight}%` }}
       >
-        <div className="absolute top-2 left-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-          <button 
-            onClick={() => {
-              navigator.clipboard.writeText(code);
-              // Optional: Show toast? For now simple click.
-            }}
-            className="p-1.5 rounded-md bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-600 dark:text-gray-400 shadow-sm flex items-center gap-1"
-            title="Copy Code"
-          >
-            <Clipboard size={12} />
-            <span className="text-[10px] font-mono">Copy</span>
-          </button>
-        </div>
-
         <div className="absolute top-2 right-4 z-10 flex items-center gap-2">
-           <span className="text-[10px] font-mono text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Editor</span>
+           <span className="text-[10px] font-mono text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">Editor</span>
            <button 
             onClick={() => setIsSettingsOpen(true)}
             className="p-1.5 rounded-md bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-600 dark:text-gray-400 shadow-sm"
             title="Settings"
           >
             <Settings size={14} />
+          </button>
+          <button 
+            onClick={() => {
+              navigator.clipboard.writeText(code);
+            }}
+            className="p-1.5 rounded-md bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-600 dark:text-gray-400 shadow-sm flex items-center gap-1"
+            title="Copy Code"
+          >
+            <Clipboard size={12} />
+            <span className="text-[10px] font-mono">Copy</span>
           </button>
         </div>
         <CodeEditor code={code} onChange={handleCodeChange} />
