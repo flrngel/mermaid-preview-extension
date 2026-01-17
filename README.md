@@ -18,14 +18,11 @@ A modern, open-source Chrome Extension that allows you to preview Mermaid diagra
 2.  Open Chrome and navigate to `chrome://extensions/`.
 3.  Enable **Developer mode** in the top right corner.
 4.  Click **Load unpacked**.
-5.  Select the `rebuilt/dist` directory from this project.
+5.  Select the `dist` directory from this project.
 
 ## Development
 
-1.  Navigate to the `rebuilt` directory:
-    ```bash
-    cd rebuilt
-    ```
+1.  Clone and navigate to this repository.
 2.  Install dependencies:
     ```bash
     npm install
