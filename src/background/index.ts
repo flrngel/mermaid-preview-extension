@@ -3,6 +3,7 @@
 // 1. Disable side panel globally to prevent "sticky" global behavior.
 // 2. Enable side panel PER TAB (Locally) to ensure independent open/closed state.
 // 3. Handle open events manually.
+const ACTIVE_TAB_STORAGE_KEY = 'mermaidActiveTabId';
 
 const setupGlobalState = async () => {
   // Disable globally
@@ -21,6 +22,10 @@ const enableSidePanelForTab = async (tabId: number) => {
   });
 };
 
+const setActiveTabId = async (tabId: number) => {
+  await chrome.storage.local.set({ [ACTIVE_TAB_STORAGE_KEY]: tabId });
+};
+
 chrome.runtime.onInstalled.addListener(async () => {
   await setupGlobalState();
   
@@ -28,6 +33,10 @@ chrome.runtime.onInstalled.addListener(async () => {
   const tabs = await chrome.tabs.query({});
   for (const tab of tabs) {
     if (tab.id) enableSidePanelForTab(tab.id);
+  }
+  const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (activeTab?.id) {
+    await setActiveTabId(activeTab.id);
   }
 
   // Context Menus
@@ -47,6 +56,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 // Ensure side panel is enabled for new/active tabs
 chrome.tabs.onActivated.addListener(({ tabId }) => {
   enableSidePanelForTab(tabId);
+  setActiveTabId(tabId);
 });
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
@@ -60,6 +70,7 @@ chrome.runtime.onMessage.addListener((message, sender) => {
   if (message.type === 'RENDER_MERMAID') {
     const tabId = sender.tab?.id;
     if (tabId) {
+      setActiveTabId(tabId);
        // Save code
        const savePromise = chrome.storage.local.set({ [`mermaidCode_${tabId}`]: message.code });
        
@@ -84,6 +95,7 @@ chrome.runtime.onMessage.addListener((message, sender) => {
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (!tab?.id) return;
   const tabId = tab.id;
+  setActiveTabId(tabId);
 
   // 1. Attempt to open side panel IMMEDIATELY to satisfy user gesture requirements.
   // We do not await storage or enable calls here.
