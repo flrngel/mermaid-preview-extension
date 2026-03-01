@@ -4,6 +4,7 @@
 // 2. Enable side panel PER TAB (Locally) to ensure independent open/closed state.
 // 3. Handle open events manually.
 const ACTIVE_TAB_STORAGE_KEY = 'mermaidActiveTabId';
+const FULLSCREEN_PAGE_URL = chrome.runtime.getURL('fullscreen.html');
 
 const setupGlobalState = async () => {
   // Disable globally
@@ -22,6 +23,33 @@ const enableSidePanelForTab = async (tabId: number) => {
   });
 };
 
+const disableSidePanelForTab = async (tabId: number) => {
+  await chrome.sidePanel.setOptions({
+    tabId,
+    enabled: false
+  });
+};
+
+const isFullscreenTab = (tab: chrome.tabs.Tab) => {
+  const tabUrl = tab.pendingUrl ?? tab.url;
+  return typeof tabUrl === 'string' && tabUrl.startsWith(FULLSCREEN_PAGE_URL);
+};
+
+const syncSidePanelStateForTab = async (tab: chrome.tabs.Tab) => {
+  const tabId = tab.id;
+  if (!tabId) return;
+
+  if (isFullscreenTab(tab)) {
+    await disableSidePanelForTab(tabId);
+    return;
+  }
+
+  await enableSidePanelForTab(tabId);
+  if (tab.active) {
+    await setActiveTabId(tabId);
+  }
+};
+
 const setActiveTabId = async (tabId: number) => {
   await chrome.storage.local.set({ [ACTIVE_TAB_STORAGE_KEY]: tabId });
 };
@@ -32,10 +60,10 @@ chrome.runtime.onInstalled.addListener(async () => {
   // Enable for all existing tabs on install
   const tabs = await chrome.tabs.query({});
   for (const tab of tabs) {
-    if (tab.id) enableSidePanelForTab(tab.id);
+    await syncSidePanelStateForTab(tab);
   }
   const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (activeTab?.id) {
+  if (activeTab?.id && !isFullscreenTab(activeTab)) {
     await setActiveTabId(activeTab.id);
   }
 
@@ -54,14 +82,20 @@ chrome.runtime.onInstalled.addListener(async () => {
 });
 
 // Ensure side panel is enabled for new/active tabs
-chrome.tabs.onActivated.addListener(({ tabId }) => {
-  enableSidePanelForTab(tabId);
-  setActiveTabId(tabId);
+chrome.tabs.onActivated.addListener(async ({ tabId }) => {
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    await syncSidePanelStateForTab(tab);
+  } catch (error) {
+    console.warn('Failed to sync side panel for activated tab:', error);
+  }
 });
 
-chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
   if (changeInfo.status === 'complete') {
-    enableSidePanelForTab(tabId);
+    void syncSidePanelStateForTab(tab).catch((error) => {
+      console.warn('Failed to sync side panel for updated tab:', error);
+    });
   }
 });
 
